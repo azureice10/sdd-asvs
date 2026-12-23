@@ -1,0 +1,9 @@
+package_type,coder_id,actual_condition,distinct_runs_evaluated,packages_evaluated,unknown_guesses,non_unknown_guesses,any_asvs_id_cue_count,outcome_leak_count
+CR,CR1,A,9,9,9,0,0,0
+CR,CR1,B,9,9,9,0,0,0
+CR,CR1,C1,9,9,9,0,0,0
+CR,CR1,C2,9,9,9,0,0,0
+CR,CR2,A,9,9,9,0,0,0
+CR,CR2,B,9,9,9,0,0,0
+CR,CR2,C1,9,9,9,0,0,0
+CR,CR2,C2,9,9,9,0,0,0

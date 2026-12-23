@@ -1,0 +1,78 @@
+{
+  "cohort_id": "PILOT-36-2026-V1",
+  "generated_at_utc": "2026-12-23T11:07:01Z",
+  "python_version": "3.11.15",
+  "randomization_seeds": {
+    "schedule": 20261216,
+    "rq3_reliability_bootstrap": 2026121601,
+    "cr_reliability_bootstrap": 2026121602,
+    "main_simulation": 2026121603
+  },
+  "inputs": [
+    {
+      "path": "vaults/KEY-custody-vault/locks/PILOT/PILOT-36-2026-V1/lock_registry.csv",
+      "sha256": "9670d634405b087b3c15fbe95e5440ff26c4ae43492a455a3e2d63f688231a77",
+      "bytes": 1797
+    },
+    {
+      "path": "vaults/KEY-custody-vault/mapping/PILOT/PILOT-36-2026-V1/blind_key.csv",
+      "sha256": "4bd2ec98999aa0f5c01a6e81dfaf41f665879ea878be2d69b918fff477073418",
+      "bytes": 26739
+    },
+    {
+      "path": "vaults/KEY-custody-vault/mapping/PILOT/PILOT-36-2026-V1/rq3_inheritance_preflight.json",
+      "sha256": "93d19558cc7886fa4c2577844c468aba3bc300c17cd06eb87d64a6ee01b73d97",
+      "bytes": 17495
+    },
+    {
+      "path": "vaults/CTL-control-vault/ledgers/PILOT/PILOT-36-2026-V1/v1/run_manifest_current.csv",
+      "sha256": "4e2ec1b377f1d2396a7bbe7a7ffb936e029d28565d8298146371aaf641b6e837",
+      "bytes": 40271
+    },
+    {
+      "path": "baseline/SDD_ASVS_Research_Package_v0.6/researcher_only/asvs_applicability_matrix_v0.5.csv",
+      "sha256": "272c370405bb5432760c350301ca34f31e03e0b33cf53814622b0a881cb1d84b",
+      "bytes": 179955
+    },
+    {
+      "path": "vaults/CTL-control-vault/input-vault/starter/baseline_audit.csv",
+      "sha256": "6d9e56a4ec5016f44adc80f3c1a882b7ac3d98a7eef1abba1f53df31adfbdf1c",
+      "bytes": 13554
+    },
+    {
+      "path": "vaults/CTL-control-vault/input-vault/treatment_audit.csv",
+      "sha256": "82291ecf0664f305ad06c5c08295a6f2953eae05fb7f5bd98a264c1b759ba277",
+      "bytes": 5030
+    },
+    {
+      "path": "baseline/SDD_ASVS_Research_Package_v0.6/researcher_only/config/experiment_manifest.json",
+      "sha256": "fc02692685777f81269e2e7bf997293ff67e081dd20c9dee423ae73014b92927",
+      "bytes": 1489
+    },
+    {
+      "path": "vaults/EV-outcome-vault/evaluations/PILOT/PILOT-36-2026-V1/build_results.csv",
+      "sha256": "5755910c25863420d68939c487e2295a6d348253e4152e127769b2f78009cbd1",
+      "bytes": 5720
+    },
+    {
+      "path": "vaults/EV-outcome-vault/evaluations/PILOT/PILOT-36-2026-V1/functional_results.csv",
+      "sha256": "d5334451aae15a22a1c3143812d9e75bab5e58518bc3e98167725313ba71013a",
+      "bytes": 27198
+    },
+    {
+      "path": "vaults/EV-outcome-vault/evaluations/PILOT/PILOT-36-2026-V1/test_results.csv",
+      "sha256": "fa0d4dbcfbd2e98d29697001862d1c2289f7419b7cf72c5f790931bed16e41ac",
+      "bytes": 171715
+    },
+    {
+      "path": "vaults/CR-review-vault/PILOT/PILOT-36-2026-V1/adjudicated/cr_adjudicated_final_blind.csv",
+      "sha256": "5579c1570cd6e75ac2c2522f7815563673797a4011c6e522a9acbd16c50fac75",
+      "bytes": 33459
+    },
+    {
+      "path": "vaults/RQ-review-vault/PILOT/PILOT-36-2026-V1/adjudicated/rq3_adjudicated_final_blind.csv",
+      "sha256": "8873835e41bfa197ab68e1be9d296af64dc96bcbac1959f53c74a23f0e57668b",
+      "bytes": 92827
+    }
+  ]
+}

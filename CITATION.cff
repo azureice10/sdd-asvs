@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this replication package or dataset, please cite it as below."
+title: "From Constitution to Code: Evaluating Security Requirement Propagation and Compliance in AI-Assisted Spec-Driven Development"
+type: dataset
+authors:
+  - family-names: "Hadiprakoso"
+    given-names: "R. Budiarto"
+    affiliation: "Politeknik Siber dan Sandi Negara (PoltekSSN)"
+  - family-names: "Girinoto"
+    given-names: ""
+    affiliation: "Politeknik Siber dan Sandi Negara (PoltekSSN)"
+  - family-names: "Setiawan"
+    given-names: "Hermawan"
+    affiliation: "Politeknik Siber dan Sandi Negara (PoltekSSN)"
+date-released: "2026-12-23"
+version: "1.0.0-pilot"
+keywords:
+  - "Spec-Driven Development"
+  - "AI coding agents"
+  - "OWASP ASVS 5.0.0"
+  - "security constitution"
+  - "security requirement propagation"
+license: "MIT"
