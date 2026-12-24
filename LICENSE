@@ -1,8 +1,10 @@
-Dual License Notice
-===================
+Multi-Artifact License Notice
+=============================
 
-1. Software & Analysis Scripts (analysis/*.py) — MIT License
-------------------------------------------------------------
+This replication package contains four artifact categories, each licensed as follows:
+
+1. Software & Analysis Code (`analysis/*.py`) — MIT License
+-----------------------------------------------------------
 Copyright (c) 2026 R. Budiarto Hadiprakoso, Girinoto, Hermawan Setiawan
 Politeknik Siber dan Sandi Negara (PoltekSSN)
 
@@ -24,10 +26,23 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-2. OWASP ASVS v5.0.0 Derived Protocol & Matrix Artifacts — CC BY-SA 4.0
------------------------------------------------------------------------
-Portions of `protocol/specs/asvs_applicability_matrix_v0.5.csv` and the
-security constitutions reproduce verbatim requirement texts from the
-OWASP Application Security Verification Standard (ASVS) 5.0.0 (2025),
-OWASP Foundation, licensed under Creative Commons Attribution-ShareAlike 4.0
-International (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+2. Manuscript, Figures, & Original Protocol Documentation — CC BY 4.0
+---------------------------------------------------------------------
+Files under `paper/**`, `README.md`, `CHANGELOG.md`, `protocol/benchmarks/**`,
+and original methodology documents under `protocol/specs/` (excluding OWASP ASVS
+verbatim texts) are licensed under Creative Commons Attribution 4.0 International
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+3. Sanitized Pilot Datasets & Anonymized Ratings (`data/**`) — CC BY 4.0
+------------------------------------------------------------------------
+All sanitized locked analytical CSV/JSON tables and anonymized inter-rater coding
+sheets (`data/tables/**`, `data/anonymized_ratings/**`, `data/*.json`) are licensed
+under Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+4. OWASP ASVS v5.0.0 Derived Constitutions & Matrix — CC BY-SA 4.0
+------------------------------------------------------------------
+Files under `protocol/constitutions/**` and `protocol/specs/asvs_applicability_matrix_v0.5.csv`
+reproduce verbatim requirement texts and IDs from the OWASP Application Security
+Verification Standard (ASVS) 5.0.0 (2025), OWASP Foundation, licensed under
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/

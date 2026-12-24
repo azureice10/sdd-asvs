@@ -489,7 +489,7 @@ def build_fig3(sap: dict[str, Any]) -> tuple[Path, int, int]:
     W, H = 1420, 720
     out = svg_header(W, H, "Gambar 3. Dinamika Propagasi Persyaratan Keamanan RQ3 Lintas 8 Snapshot SDD")
     out.append('<text x="28" y="30" class="fig-title">Gambar 3. Dinamika Propagasi Persyaratan Keamanan Lintas Tahap SDD (RQ3: Kurva Berbentuk-U dan Distribusi Label)</text>')
-    out.append('<text x="28" y="49" class="fig-sub">n = 18 run konstitusi keamanan (9 C1, 9 C2) × 16 anchor E = 768 unit evaluasi logis (100% teramati pada unit applicable, U = 0, kontradiksi C = 0/768).</text>')
+    out.append('<text x="28" y="49" class="fig-sub">6 run C1/C2 per tugas × (4+7+5 = 16 anchor E) × 8 snapshot = 96 pasangan run–anchor × 8 = 768 unit logis (100% teramati, U = 0, kontradiksi C = 0/768).</text>')
 
     snaps = ["SPEC0", "SPEC_F", "PLAN0", "PLAN_F", "TASKS0", "TASKS_F", "CODE0", "CODE_F"]
     st_summary = sap["rq3_stage_summary"]
@@ -586,8 +586,13 @@ def build_fig3(sap: dict[str, Any]) -> tuple[Path, int, int]:
     out.append('<text x="476" y="490" class="small-note">Kontrol berbasis default framework pulih ke 100% P,</text>')
     out.append('<text x="476" y="504" class="small-note">namun pelemahan non-default di PLAN menetap di CODE.</text>')
 
-    out.append('<text x="40" y="618" class="small-note">Catatan: Mikro pooled (% P dari N_obs) memberikan pola U identik: C1 100% → 87,5% → 75,0% → 93,8% → 95,8%; C2 100% → 83,3% → 70,8% → 93,8% → 93,8%.</text>')
-    out.append('<text x="40" y="635" class="small-note">Selisih berpasangan C2 − C1 tidak berbeda dari nol pada CODE_F (Δ FP = −1,90 pp; Δ RPS = −1,43 pp), menegaskan kesetaraan substansi prosa C1 dan C2.</text>')
+    d_fp_cf = float(st_summary["C2_minus_C1"]["CODE_F"]["macro_fp_contrast"]["delta"])
+    d_rps_cf = float(st_summary["C2_minus_C1"]["CODE_F"]["macro_rps_contrast"]["delta"])
+    f12 = sap["rq3_fixed_denominator_decomposition"]["FIXED_12E"]
+    f12_plan = float(f12["PLAN0"]["POOLED_C1_C2"]["full_preservation_pct"])
+    f12_tasks = float(f12["TASKS0"]["POOLED_C1_C2"]["full_preservation_pct"])
+    out.append('<text x="40" y="618" class="small-note">Catatan: Mikro pooled (% P dari N_obs) memberikan pola U identik: C1 100% → 87,5% → 72,9%/75,0% → 95,8%; C2 100% → 83,3% → 70,8% → 93,8%.</text>')
+    out.append(f'<text x="40" y="635" class="small-note">Fixed-12E (N_obs=72 tetap): SPEC0 100% → PLAN0 {f12_plan:.1f}% → TASKS0 {f12_tasks:.1f}% (Tasks Bottleneck murni) → CODE_F 100%. CODE_F C2−C1: ΔFP={d_fp_cf:+.2f} pp; ΔRPS={d_rps_cf:+.2f} pp.</text>')
 
     # Panel B (Right): Stacked Count Distribution (48 logical units per arm x snapshot)
     out.append('<rect x="776" y="64" width="620" height="612" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>')

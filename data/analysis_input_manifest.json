@@ -1,6 +1,6 @@
 {
   "cohort_id": "PILOT-36-2026-V1",
-  "generated_at_utc": "2026-12-23T11:07:01Z",
+  "generated_at_utc": "2026-12-24T00:10:13Z",
   "python_version": "3.11.15",
   "randomization_seeds": {
     "schedule": 20261216,
