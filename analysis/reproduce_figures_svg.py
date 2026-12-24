@@ -1,7 +1,7 @@
 """Publication-Ready Vector SVG & High-DPI PNG Figure Generator for Pilot Study (PILOT-36-2026-V1).
 
 Reproduces all 5 publication-grade vector SVG figures into:
-  paper/figures_reproduced/
+  figures_reproduced/
     1. fig1_rq1_rq2_jsfs_and_contrasts.{svg,png}
     2. fig2_anchor_compliance_heatmap_26targets.{svg,png}
     3. fig3_rq3_u_curve_and_rps_trajectories.{svg,png}
@@ -25,7 +25,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent.parent
 AN_VAULT = REPO_ROOT / "data"
 TABLES_DIR = AN_VAULT / "tables"
-FIG_DIR = REPO_ROOT / "paper" / "figures_reproduced"
+FIG_DIR = REPO_ROOT / "figures_reproduced"
 EDGE_EXE = None
 
 ARMS = ["A", "B", "C1", "C2"]

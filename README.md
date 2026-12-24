@@ -6,16 +6,16 @@
 [![Blinding](https://img.shields.io/badge/Blinding-108%2F108_Run--Coders_UNKNOWN_(0_Cues)-10b981.svg)](data/tables/blinding_summary.csv)
 [![License](https://img.shields.io/badge/License-MIT_%7C_CC_BY_4.0_%7C_CC_BY--SA_4.0-64748b.svg)](LICENSE)
 
-> **Official Replication Package & Preprint Repository (`v1.1.0-pilot-complete`)**  
+> **Official Replication Package (`v1.1.0-pilot-complete`)**  
 > **Indonesian Title:** *Dari Constitution ke Kode: Evaluasi Propagasi dan Pemenuhan Persyaratan Keamanan dalam Pengembangan Perangkat Lunak Berbasis Spesifikasi dengan Bantuan AI*  
-> **Repository:** <https://github.com/azureice10/ssd-asvs>  
+> **Repository:** <https://github.com/azureice10/sdd-asvs>  
 > **Authors:** R. Budiarto Hadiprakoso, Girinoto, Hermawan Setiawan — *Politeknik Siber dan Sandi Negara (PoltekSSN), Indonesia*
 
 ---
 
 ## Overview
 
-This repository provides the **public-safe replication package**, prospectively specified protocol artifacts (pre-freeze draft copies), sanitized locked datasets, anonymized inter-rater coding sheets, publication figures, and zero-dependency Python verification scripts for our controlled randomized complete-block pilot experiment (**`PILOT-36-2026-V1`**, $N = 36$ eligible runs across 9 blocks $\times$ 4 constitution arms; 39 total attempts with 3 pure external infrastructure replacements: 1 five-hour subscription quota limit `DEV-WP9B-01`, 1 host system restart `DEV-WP9B-02`, and 1 Windows host sleep/hibernate `DEV-WP9B-03`).
+This repository provides the **public-safe replication package**, prospectively specified protocol artifacts (pre-freeze draft copies), sanitized locked datasets, anonymized inter-rater coding sheets, and zero-dependency Python verification scripts for our controlled randomized complete-block pilot experiment (**`PILOT-36-2026-V1`**, $N = 36$ eligible runs across 9 blocks $\times$ 4 constitution arms; 39 total attempts with 3 pure external infrastructure replacements: 1 five-hour subscription quota limit `DEV-WP9B-01`, 1 host system restart `DEV-WP9B-02`, and 1 Windows host sleep/hibernate `DEV-WP9B-03`).
 
 ### Primary Empirical Contribution: *The Tasks Bottleneck* & *Stage-of-Entry Leakage*
 We trace **768 logical propagation units** ($6\text{ C1/C2 runs per task} \times [4 + 7 + 5 = 16\text{ E anchors}] \times 8\text{ snapshots}$, i.e. 96 run–anchor pairs $\times$ 8). A **post-hoc** split into a fixed-denominator cohort (`Fixed-12E`, $N_{\text{obs}} = 72$) and a stage-of-entry cohort (`Entry-4E`, $N_{\text{obs}} = 24$ entering at `PLAN0`) describes two patterns of weakening:
@@ -49,10 +49,6 @@ constitution-to-code-sdd-asvs-pilot/
 ├── CITATION.cff                           # GitHub citation metadata
 ├── RELEASE_MANIFEST.json                  # Machine-readable artifact inventory & SHA-256 checksums
 ├── SHA256SUMS.txt                         # Standard SHA-256 checksum manifest
-├── paper/
-│   ├── Naskah_Artikel_Lengkap_Constitution_ke_Kode_Pilot_v1.pdf   # A4 preprint PDF (manuscript v1.2)
-│   ├── Naskah_Artikel_Lengkap_Constitution_ke_Kode_Pilot_v1.md    # Complete manuscript source
-│   └── figures/                           # All 5 publication figures (.svg vector & .png 2x DPI)
 ├── protocol/
 │   ├── prompts/                           # Five verbatim stage prompts and their SHA-256 hashes
 │   ├── review_guides/                     # CR and RQ3 rater guides, CR checklist, RQ3 anchor sheet
@@ -93,7 +89,7 @@ python analysis/verify_replication_data.py
 # 2. Reproduce the Main Study Monte Carlo power simulation grid (seed=2026121603)
 python analysis/run_power_simulation.py
 
-# 3. Regenerate all 5 publication-grade vector SVG figures into paper/figures_reproduced/
+# 3. Regenerate all 5 publication-grade vector SVG figures into figures_reproduced/
 python analysis/reproduce_figures_svg.py
 ```
 
@@ -116,7 +112,7 @@ Passwords in `evaluator/` belong to synthetic accounts and an isolated local tes
 | Artifact Scope | License | Notes |
 | :--- | :--- | :--- |
 | `analysis/*.py`, `evaluator/**` | **MIT License** | Statistical, simulation, plotting, and evaluator code |
-| `paper/**`, `README.md`, `protocol/{benchmarks,prompts,review_guides}/**`, `protocol/specs/**` except the ASVS matrix | **CC BY 4.0** | Original manuscript, figures, task contracts, and study methodology |
+| `README.md`, `CHANGELOG.md`, `protocol/{benchmarks,prompts,review_guides}/**`, `protocol/specs/**` except the ASVS matrix | **CC BY 4.0** | Documentation, task contracts, prompts, rater guides, and study methodology |
 | `data/**` (sanitized tables, JSON, anonymized ratings) | **CC BY 4.0** | Sanitized locked pilot datasets (`PILOT-36-2026-V1`) |
 | `protocol/constitutions/**`, `protocol/specs/asvs_applicability_matrix_v0.5.csv` | **CC BY-SA 4.0** | Incorporates verbatim requirement texts from OWASP ASVS v5.0.0 (2025) |
 

@@ -1,8 +1,8 @@
 {
   "release_version": "v1.1.0-pilot-complete",
   "cohort_id": "PILOT-36-2026-V1",
-  "generated_at_utc": "2026-12-24T08:05:30Z",
-  "file_count": 92,
+  "generated_at_utc": "2026-12-24T08:09:01Z",
+  "file_count": 80,
   "artifacts": [
     {
       "path": ".gitattributes",
@@ -11,28 +11,28 @@
     },
     {
       "path": ".gitignore",
-      "bytes": 180,
-      "sha256": "88a78a1a7e1b502007091bf7ba9f58293331bdb9910602682b351827e48a3987"
+      "bytes": 245,
+      "sha256": "e6d2bf0a4760c09ecf5a91d1573f736035555433f348cb7ec4fb117146817578"
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 4773,
-      "sha256": "7ab5a5ddc7a9672607673475941cfe1c142eae9ad98697eec2daa0203efaddff"
+      "bytes": 4987,
+      "sha256": "15d83d2f67c968e52c6b5eb30917cee0bf71c25eb8b40b62a25a33ed1c065d17"
     },
     {
       "path": "CITATION.cff",
       "bytes": 934,
-      "sha256": "4085c01bfaaca3516aa0f790575c595774f463cdd2d1b703c4caf0732b3dc686"
+      "sha256": "a57c27f16189dc45a8de068c3340870b1d387971dcbe6509c7ced9b17c7259ea"
     },
     {
       "path": "LICENSE",
-      "bytes": 2867,
-      "sha256": "14b6b5b469861dcbfc35b775eb8fae377121a04af99674e10847def41bdc7749"
+      "bytes": 2837,
+      "sha256": "1a8f8c75467322f276acda26e78ee34bfec814c357b84f533f4572bae1265e18"
     },
     {
       "path": "README.md",
-      "bytes": 11770,
-      "sha256": "047380a39f15c42e01abcda015ca3567f31238807ab62a7db60b911795b6c56f"
+      "bytes": 11394,
+      "sha256": "43539215de9e18bb09d85c24589df455b0935153dafde069aeec52198e9bf786"
     },
     {
       "path": "VERSION",
@@ -41,8 +41,8 @@
     },
     {
       "path": "analysis/reproduce_figures_svg.py",
-      "bytes": 64453,
-      "sha256": "d7c6089e1705030c3d261e3fc43ef5b9e0253a0a567d92d6fff3ae87cbd5b0d7"
+      "bytes": 64437,
+      "sha256": "29954578f447cfd78aadeeb1bf1e3520827e23e8624f8addb02c5e69c332536a"
     },
     {
       "path": "analysis/rq3_propagation.py",
@@ -238,66 +238,6 @@
       "path": "evaluator/tests/pilot/test_t03_full.py",
       "bytes": 23430,
       "sha256": "5b021045d09db10dc38198df9bfd15654ba43a4296b8abe892a8f70792d61da7"
-    },
-    {
-      "path": "paper/Naskah_Artikel_Lengkap_Constitution_ke_Kode_Pilot_v1.md",
-      "bytes": 76943,
-      "sha256": "51f5e4b4539bb36f2f667f993b55a84cab9404b2a47e773c361e4d9b51b1b5fc"
-    },
-    {
-      "path": "paper/Naskah_Artikel_Lengkap_Constitution_ke_Kode_Pilot_v1.pdf",
-      "bytes": 1327475,
-      "sha256": "53e1db98dce2cf8612496d76570a326a544cbfb3e3e9234868d64a8f66559aaa"
-    },
-    {
-      "path": "paper/figures/fig1_rq1_rq2_jsfs_and_contrasts.png",
-      "bytes": 305888,
-      "sha256": "f60c07530abaa3108fec3c3e83656c2e1f59ccdebe8c1c21fb9f7fbd0e351640"
-    },
-    {
-      "path": "paper/figures/fig1_rq1_rq2_jsfs_and_contrasts.svg",
-      "bytes": 25249,
-      "sha256": "9ed6e07b8801e0fb40eecb50471ad69e6c4d666bd291518d724f52547b726757"
-    },
-    {
-      "path": "paper/figures/fig2_anchor_compliance_heatmap_26targets.png",
-      "bytes": 524407,
-      "sha256": "4e279845399a36f5e7992c17ab25bc23a08ca52169c75ae4171d2cfc5b868a4c"
-    },
-    {
-      "path": "paper/figures/fig2_anchor_compliance_heatmap_26targets.svg",
-      "bytes": 43864,
-      "sha256": "e3116fe8876d85ab6ddb62578b5ab663bb7ed858cac503debf45027561de86dc"
-    },
-    {
-      "path": "paper/figures/fig3_rq3_u_curve_and_rps_trajectories.png",
-      "bytes": 309912,
-      "sha256": "4de30de2bb41a43a3bc4757c2a7dc3f0c42faa30d281e847ef05f32dc937d1bb"
-    },
-    {
-      "path": "paper/figures/fig3_rq3_u_curve_and_rps_trajectories.svg",
-      "bytes": 24808,
-      "sha256": "4bee051fbc7ce149b5d7fd7ad49f7315a250a028efb92b55a30c9cc501f219c7"
-    },
-    {
-      "path": "paper/figures/fig4_rq3_first_chain_transitions_and_verify_f.png",
-      "bytes": 328847,
-      "sha256": "9920a100b9e6694e348f22beebe99efede453fb43b4935c7835ed60cc1ca106d"
-    },
-    {
-      "path": "paper/figures/fig4_rq3_first_chain_transitions_and_verify_f.svg",
-      "bytes": 23522,
-      "sha256": "91c2680a80e5d3337418879290e635c9221ea69fa26c82814797bbb788c8600e"
-    },
-    {
-      "path": "paper/figures/fig5_rq4_efficiency_and_tradeoff.png",
-      "bytes": 245285,
-      "sha256": "18107392a39679845a664a938175c167b29c9b97e84fb0db946a95d9282de383"
-    },
-    {
-      "path": "paper/figures/fig5_rq4_efficiency_and_tradeoff.svg",
-      "bytes": 20400,
-      "sha256": "afc0cab22a7236db833781486f34512dd0d023b18843ff5ac86ed33c708ff0eb"
     },
     {
       "path": "protocol/benchmarks/benchmark_S00_v0.2.md",

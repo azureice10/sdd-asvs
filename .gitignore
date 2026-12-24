@@ -5,6 +5,8 @@ __pycache__/
 Thumbs.db
 .venv/
 venv/
-paper/figures_reproduced/
+figures_reproduced/
+# Manuscript and its figures are kept out of the public package
+paper/
 # Journal submission files (cover letter, formatted manuscript) stay local
 submission/
