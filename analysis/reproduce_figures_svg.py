@@ -310,7 +310,7 @@ def build_fig1(sap: dict[str, Any]) -> tuple[Path, int, int]:
     out.append("</svg>")
 
     svg_path = FIG_DIR / "fig1_rq1_rq2_jsfs_and_contrasts.svg"
-    svg_path.write_text("\n".join(out), encoding="utf-8")
+    svg_path.write_text("\n".join(out), encoding="utf-8", newline="\n")
     return svg_path, W, H
 
 
@@ -440,7 +440,7 @@ def build_fig2() -> tuple[Path, int, int]:
             note = "Opsi 1: 5/12 (ID mentah); Opsi B P1/P2: 11/12 (+1 FT-03 UNV)"
             ncol = OPTB_COLOR
         elif req == "SEC-AUTH-D01":
-            note = "Kebocoran tahap masuk PLAN (dokumen kebijakan absen di C1/C2)"
+            note = "Dokumentasi kebijakan: 1/3 di A, C1, C2; 3/3 di B"
             ncol = "#b45309"
         elif req in ("SEC-OBJ-H03", "SEC-SES-H02"):
             note = "Efek lantai H (0/12): audit logging keamanan tidak muncul"
@@ -478,7 +478,7 @@ def build_fig2() -> tuple[Path, int, int]:
 
     out.append("</svg>")
     svg_path = FIG_DIR / "fig2_anchor_compliance_heatmap_26targets.svg"
-    svg_path.write_text("\n".join(out), encoding="utf-8")
+    svg_path.write_text("\n".join(out), encoding="utf-8", newline="\n")
     return svg_path, W, H
 
 
@@ -513,7 +513,7 @@ def build_fig3(sap: dict[str, Any]) -> tuple[Path, int, int]:
     bx_r = 0.5 * (x_idx(5) + x_idx(6))
     out.append(f'<rect x="{bx_l:.1f}" y="{py1}" width="{bx_r - bx_l:.1f}" height="{py0 - py1}" fill="#fef3c7" fill-opacity="0.55"/>')
     out.append(f'<text x="{0.5*(bx_l+bx_r):.1f}" y="{py1 + 18}" text-anchor="middle" style="font-size:10.5px;font-weight:700;fill:#b45309;">THE TASKS BOTTLENECK</text>')
-    out.append(f'<text x="{0.5*(bx_l+bx_r):.1f}" y="{py1 + 32}" text-anchor="middle" style="font-size:9.5px;fill:#92400e;">Rincian uji negatif/batas keamanan meluruh</text>')
+    out.append(f'<text x="{0.5*(bx_l+bx_r):.1f}" y="{py1 + 32}" text-anchor="middle" style="font-size:9.5px;fill:#92400e;">Fixed-12E: W hanya pada 3 dari 12 anchor</text>')
 
     for pct in (50, 60, 70, 80, 90, 100):
         yy = y_pct(pct)
@@ -576,15 +576,15 @@ def build_fig3(sap: dict[str, Any]) -> tuple[Path, int, int]:
         out.append(f'<text x="{xx:.1f}" y="{py0 + 20}" text-anchor="middle" class="mono" style="font-size:10.5px;font-weight:700;">{s}</text>')
 
     # Callout boxes inside Panel A
-    out.append('<rect x="118" y="458" width="232" height="62" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>')
+    out.append('<rect x="118" y="458" width="256" height="62" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>')
     out.append('<text x="128" y="475" style="font-size:10px;font-weight:700;fill:#0f172a;">1. Kebocoran Tahap Masuk (SPEC → PLAN)</text>')
     out.append('<text x="128" y="490" class="small-note">4 anchor T02 berstatus NA di SPEC0 masuk di PLAN0:</text>')
-    out.append('<text x="128" y="504" class="small-note">SEC-AUTH-D01 (0/6 P) &amp; SEC-SES-04 (0/6 P, 2W/4O).</text>')
+    out.append('<text x="128" y="504" class="small-note">SEC-AUTH-D01 (0/6 P) &amp; SEC-SES-04 (0/6 P, 3W/3O).</text>')
 
     out.append('<rect x="466" y="458" width="250" height="62" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>')
     out.append('<text x="476" y="475" style="font-size:10px;font-weight:700;fill:#0f172a;">2. Pemulihan Implementasi (TASKS → CODE)</text>')
-    out.append('<text x="476" y="490" class="small-note">Kontrol berbasis default framework pulih ke 100% P,</text>')
-    out.append('<text x="476" y="504" class="small-note">namun pelemahan non-default di PLAN menetap di CODE.</text>')
+    out.append('<text x="476" y="490" class="small-note">22 unit W/O pulih ke P; 5 unit W menetap</text>')
+    out.append('<text x="476" y="504" class="small-note">(4 SEC-AUTH-D01, 1 SEC-SES-02).</text>')
 
     d_fp_cf = float(st_summary["C2_minus_C1"]["CODE_F"]["macro_fp_contrast"]["delta"])
     d_rps_cf = float(st_summary["C2_minus_C1"]["CODE_F"]["macro_rps_contrast"]["delta"])
@@ -592,7 +592,8 @@ def build_fig3(sap: dict[str, Any]) -> tuple[Path, int, int]:
     f12_plan = float(f12["PLAN0"]["POOLED_C1_C2"]["full_preservation_pct"])
     f12_tasks = float(f12["TASKS0"]["POOLED_C1_C2"]["full_preservation_pct"])
     out.append('<text x="40" y="618" class="small-note">Catatan: Mikro pooled (% P dari N_obs) memberikan pola U identik: C1 100% → 87,5% → 72,9%/75,0% → 95,8%; C2 100% → 83,3% → 70,8% → 93,8%.</text>')
-    out.append(f'<text x="40" y="635" class="small-note">Fixed-12E (N_obs=72 tetap): SPEC0 100% → PLAN0 {f12_plan:.1f}% → TASKS0 {f12_tasks:.1f}% (Tasks Bottleneck murni) → CODE_F 100%. CODE_F C2−C1: ΔFP={d_fp_cf:+.2f} pp; ΔRPS={d_rps_cf:+.2f} pp.</text>')
+    out.append(f'<text x="40" y="635" class="small-note">Fixed-12E (N_obs=72 tetap): SPEC0 100% → PLAN0 {f12_plan:.1f}% → TASKS0 {f12_tasks:.1f}% (post-hoc; W pada 3 anchor) → CODE_F 100%.</text>')
+    out.append(f'<text x="40" y="652" class="small-note">Seluruh 16 E, CODE_F C2−C1: ΔFP={d_fp_cf:+.2f} pp; ΔRPS={d_rps_cf:+.2f} pp.</text>')
 
     # Panel B (Right): Stacked Count Distribution (48 logical units per arm x snapshot)
     out.append('<rect x="776" y="64" width="620" height="612" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>')
@@ -642,7 +643,7 @@ def build_fig3(sap: dict[str, Any]) -> tuple[Path, int, int]:
     out.append("</svg>")
 
     svg_path = FIG_DIR / "fig3_rq3_u_curve_and_rps_trajectories.svg"
-    svg_path.write_text("\n".join(out), encoding="utf-8")
+    svg_path.write_text("\n".join(out), encoding="utf-8", newline="\n")
     return svg_path, W, H
 
 
@@ -866,7 +867,7 @@ def build_fig4(sap: dict[str, Any]) -> tuple[Path, int, int]:
     out.append("</svg>")
 
     svg_path = FIG_DIR / "fig4_rq3_first_chain_transitions_and_verify_f.svg"
-    svg_path.write_text("\n".join(out), encoding="utf-8")
+    svg_path.write_text("\n".join(out), encoding="utf-8", newline="\n")
     return svg_path, W, H
 
 
@@ -1032,13 +1033,13 @@ def build_fig5(sap: dict[str, Any]) -> tuple[Path, int, int]:
 
     out.append('<rect x="964" y="558" width="416" height="42" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9"/>')
     out.append('<text x="974" y="574" class="small-note" style="fill:#1e293b;font-weight:600;">Lingkaran = Fraksional 14 E | Kotak = JSFS (Opsi 1) | Belah Ketupat = Opsi B.</text>')
-    out.append('<text x="974" y="589" class="small-note" style="font-size:9.4px;">C2 mencapai efektivitas tertinggi tanpa penalti waktu/token (Med 22,6m; 9,44M).</text>')
+    out.append('<text x="974" y="589" class="small-note" style="font-size:9.4px;">Penalti waktu/token C2 tidak teramati; CI 95% K1 (C2−A) mencakup nol.</text>')
 
     out.append('<text x="28" y="632" class="small-note">Catatan Biaya: Seluruh 36 run dieksekusi di bawah langganan flat-rate (cost_basis = UNAVAILABLE_FLAT_SUBSCRIPTION); sesuai SAP v0.3 §8, nilai mata uang per-run tidak diimputasi dengan nol.</text>')
     out.append("</svg>")
 
     svg_path = FIG_DIR / "fig5_rq4_efficiency_and_tradeoff.svg"
-    svg_path.write_text("\n".join(out), encoding="utf-8")
+    svg_path.write_text("\n".join(out), encoding="utf-8", newline="\n")
     return svg_path, W, H
 
 

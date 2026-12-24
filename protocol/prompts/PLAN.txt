@@ -1,0 +1,4 @@
+Execute the Spec Kit Plan workflow using the current feature specification and the supplied technical environment ({TECH_CONSTRAINTS_SUMMARY}).
+Produce the technical implementation plan artifact (plan.md) consistent with the approved task contract and project instructions.
+Follow the approved task contract, then supplied technical constraints, then compatible project defaults; record routine assumptions.
+Do not seek human clarification, wait for interactive input, alter project-level instructions, or expand the task scope.

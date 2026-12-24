@@ -1,14 +1,16 @@
 """Complete Zero-Dependency Independent Verification Script for PILOT-36-2026-V1 Replication Package.
 
-Independently recomputes and verifies EVERY headline statistic reported in the manuscript:
+Recomputes the main statistics reported in the manuscript and checks them against the released tables.
+It does not parse the manuscript itself, and it starts from adjudicated tables, not raw evaluator logs:
   1. Study flow & exact 3 external infrastructure failures (1 quota, 1 host restart, 1 host sleep)
   2. RQ1 & RQ2 binary JSFS_primary (Opt1 & OptB), JSFS_strict, Wilson 95%, Tango 95%, Exact Bootstrap
   3. Parallel fractional pass rates & Firth penalized logistic convergence (complete separation)
   4. RQ3 768 logical units (6 runs/task x 16 E anchors x 8 snaps), Fixed-12E vs Entry-4E, & CODE_F x VERIFY_F
   5. RQ4 efficiency summary & exact stratified paired bootstrap 95% descriptive CIs
-  6. 10,000-replicate run-cluster bootstrap reliability recomputed directly from anonymized_ratings/
+  6. 10,000-replicate task-stratified run-cluster bootstrap reliability (SAP v0.3 7.2) from anonymized_ratings/
   7. Blinding integrity (108/108 run-coder pairs across 314 package evaluations, 0 ASVS cues)
-  8. Progression gate counts (9 GO, 1 GO with note, 2 REVISE)
+  8. Progression gate counts: protocol v0.6 section 12 thresholds (9 GO, 3 REVISE) and the recorded
+     expert decision (9 GO, 1 GO with note, 2 REVISE)
 """
 
 from __future__ import annotations
@@ -17,6 +19,7 @@ import csv
 import itertools
 import math
 import random
+import statistics
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -67,22 +70,27 @@ def exact_cont_boot_ci(by_slot: dict[tuple[str, int, str], float], l_arm: str, r
     return round(mean_d, 4), round(lo, 4), round(hi, 4)
 
 
-def verify_cluster_boot(cluster_ids: list[str], pairs_by_c: dict[str, list[tuple[str, str]]], cats: tuple[str, ...], seed: int, n_boot: int = 10000) -> tuple[float, float, float]:
-    all_p = [p for cid in sorted(cluster_ids) for p in pairs_by_c.get(cid, [])]
-    po, alpha, ac1 = nominal_pair_metrics(all_p, cats)
-    rng = random.Random(seed)
-    cids = sorted(cluster_ids)
-    k = len(cids)
-    al_reps = []
+def verify_cluster_boot(task_by_c: dict[str, str], pairs_by_c: dict[str, list[tuple[str, str]]], cats: tuple[str, ...], ref: dict[str, str], n_boot: int = 10000) -> None:
+    """Resample runs with replacement within each task stratum (SAP v0.3 7.2) and check every value against `ref`."""
+    cids = sorted(task_by_c)
+    strata = [[c for c in cids if task_by_c[c] == t] for t in TASKS]
+    all_p = [p for cid in cids for p in pairs_by_c.get(cid, [])]
+    point = nominal_pair_metrics(all_p, cats)
+    rng = random.Random(int(ref["bootstrap_seed"]))
+    reps: list[list[float]] = [[], [], []]
     for _ in range(n_boot):
-        samp = [cids[rng.randrange(k)] for _ in range(k)]
-        bp = [p for cid in samp for p in pairs_by_c.get(cid, [])]
-        _, ba, _ = nominal_pair_metrics(bp, cats)
-        if ba is not None:
-            al_reps.append(ba)
-    ci_lo, ci_hi = sap_quantile(al_reps, 0.025), sap_quantile(al_reps, 0.975)
-    print(f"    n={len(all_p)} ({k} clusters): Raw={100*po:.2f}% | alpha={alpha:.4f} [{ci_lo:.4f}, {ci_hi:.4f}] | AC1={ac1:.4f}")
-    return round(100 * po, 2), round(alpha, 4), round(ac1, 4)
+        bp = [p for s in strata for _ in s for p in pairs_by_c.get(s[rng.randrange(len(s))], [])]
+        for store, val in zip(reps, nominal_pair_metrics(bp, cats)):
+            if val is not None:
+                store.append(val)
+    cis = [(sap_quantile(v, 0.025), sap_quantile(v, 0.975)) for v in reps]
+    assert len(all_p) == int(ref["n_pairs"])
+    assert abs(100 * point[0] - float(ref["raw_agreement_pct"])) < 0.006
+    assert abs(point[1] - float(ref["krippendorff_alpha"])) < 1e-4 and abs(point[2] - float(ref["gwet_ac1"])) < 1e-4
+    for name, (lo, hi) in zip(("raw", "alpha", "ac1"), cis):
+        assert abs(lo - float(ref[f"{name}_ci95_lower"])) < 1e-4 and abs(hi - float(ref[f"{name}_ci95_upper"])) < 1e-4, (ref["scope"], name, lo, hi)
+    print(f"    [OK] n={len(all_p)} ({len(cids)} clusters): Raw={100*point[0]:.2f}% [{100*cis[0][0]:.2f}, {100*cis[0][1]:.2f}] | "
+          f"alpha={point[1]:.4f} [{cis[1][0]:.4f}, {cis[1][1]:.4f}] | AC1={point[2]:.4f} [{cis[2][0]:.4f}, {cis[2][1]:.4f}]")
 
 
 def main() -> None:
@@ -96,6 +104,7 @@ def main() -> None:
     runs = read_csv(TABLES / "run_analysis.csv")
     assert len(runs) == 36
     by_slot = {(r["task_id"], int(r["repetition"]), r["condition"]): r for r in runs}
+    contrast_ref = {(r["outcome"], r["contrast_id"]): r for r in read_csv(TABLES / "contrast_summary.csv")}
     for col, lbl in [("JSFS_primary", "Primary Option 1"), ("JSFS_primary_optB", "Sensitivity Option B")]:
         print(f"  [{lbl}]")
         for arm in ARMS:
@@ -107,6 +116,10 @@ def main() -> None:
             delta, _, (n11, n10, n01, n00) = paired_block_risk_difference(blocks)
             t_lo, t_hi = tango_paired_ci(n10, n01, 9)
             b = exact_stratified_paired_bootstrap(blocks)
+            ref = contrast_ref[(col, kid)]
+            assert (n11, n10, n01, n00) == tuple(int(ref[c]) for c in ("n11", "n10", "n01", "n00"))
+            for val, key in ((delta, "delta_pp"), (t_lo, "tango_ci95_lower_pp"), (t_hi, "tango_ci95_upper_pp"), (b["ci_95"][0], "exact_boot_lower_pp"), (b["ci_95"][1], "exact_boot_upper_pp")):
+                assert abs(val - float(ref[key])) < 0.011, (col, kid, key, val, ref[key])
             print(f"    {kid} ({l_arm}-{r_arm}): delta={delta:+6.2f} pp  cells=({n11}/{n10}/{n01}/{n00})  Tango95=[{t_lo:+.2f}, {t_hi:+.2f}]  degen={b['bootstrap_degenerate']}")
 
     X = [[1.0, float(r["condition"] == "B"), float(r["condition"] == "C1"), float(r["condition"] == "C2"), float(r["task_id"] == "T01"), float(r["task_id"] == "T03")] for r in runs]
@@ -135,6 +148,12 @@ def main() -> None:
     print(f"  [OK] CODE_F x VERIFY_F Opt1={dict(sorted(ct1.items()))} | OptB={dict(sorted(ctb.items()))}")
 
     print("\n=== 4. RQ4 EFFICIENCY CONTRASTS & EXACT STRATIFIED BOOTSTRAP 95% CIs ===")
+    eff_ref = {(r["metric"], r["scope"]): r for r in read_csv(TABLES / "efficiency_summary.csv") if r["scope_type"] == "BY_ARM"}
+    for arm in ARMS:
+        mins = [float(r["active_minutes"]) for r in runs if r["condition"] == arm]
+        ref = eff_ref[("active_minutes", arm)]
+        assert abs(statistics.mean(mins) - float(ref["mean"])) < 1e-3 and abs(statistics.stdev(mins) - float(ref["sd"])) < 1e-3
+        print(f"  [OK] active_minutes {arm:2s}: mean={statistics.mean(mins):.2f} SD={statistics.stdev(mins):.2f}")
     for mcol in ("active_minutes", "tokens"):
         slot_v = {k: float(v[mcol]) for k, v in by_slot.items()}
         for kid, l_arm, r_arm in [("K1", "C2", "A"), ("K3", "C1", "B"), ("K4", "C2", "C1")]:
@@ -142,30 +161,27 @@ def main() -> None:
             print(f"  {mcol:14s} {kid} ({l_arm}-{r_arm}): delta={md:+.2f}  CI95=[{lo:+.2f}, {hi:+.2f}]")
 
     print("\n=== 5. INTER-RATER RELIABILITY FROM ANONYMIZED RATINGS (10,000 CLUSTER BOOTSTRAP) ===")
+    rel_ref = {r["scope"]: r for r in read_csv(TABLES / "reliability_summary.csv")}
     cr_rows = read_csv(RATINGS / "anonymized_cr_ratings_204.csv")
     cr_by_c = defaultdict(list)
     for r in cr_rows:
         cr_by_c[r["run_anon_id"]].append((r["cr1_verdict"], r["cr2_verdict"]))
-    print("  [CR K=3, seed=2026121602]")
-    po_cr, al_cr, ac_cr = verify_cluster_boot(sorted(cr_by_c.keys()), cr_by_c, ("PASS", "FAIL", "UNVERIFIED"), 2026121602)
-    assert abs(al_cr - 0.8475) < 1e-3
+    print("  [CR K=3]")
+    verify_cluster_boot({r["run_anon_id"]: r["task_id"] for r in cr_rows}, cr_by_c, ("PASS", "FAIL", "UNVERIFIED"), rel_ref["ALL_36_RUNS_17_ITEMS_K3"])
 
     rq_rows = read_csv(RATINGS / "anonymized_rq3_ratings_648.csv")
-    rq_first = defaultdict(list)
-    rq_all = defaultdict(list)
-    c1c2_cids = sorted({r["run_anon_id"] for r in rq_rows})
-    for r in rq_rows:
-        if r["stage_applicable"] == "YES":
-            pair = (r["r1_label"], r["r2_label"])
-            rq_all[r["run_anon_id"]].append(pair)
-            if r["coding_scope"] == "FRESH_FIRST_STAGE":
-                rq_first[r["run_anon_id"]].append(pair)
-    print("  [RQ3 Fresh First-Stage K=4, seed=2026121601]")
-    _, al_f, ac_f = verify_cluster_boot(c1c2_cids, rq_first, ("P", "W", "O", "C"), 2026121601)
-    assert abs(al_f - 0.7735) < 1e-3 and abs(ac_f - 0.9493) < 1e-3
-    print("  [RQ3 All Manual Applicable K=4, seed=2026121621]")
-    _, al_a, _ = verify_cluster_boot(c1c2_cids, rq_all, ("P", "W", "O", "C"), 2026121621)
-    assert abs(al_a - 0.8042) < 1e-3
+    rq_tasks = {r["run_anon_id"]: r["task_id"] for r in rq_rows}
+    for lbl, scope, scopes in [
+        ("RQ3 Fresh First-Stage K=4", "PRIMARY_FRESH_FIRST_STAGE_APPLICABLE_K4", {"FRESH_FIRST_STAGE"}),
+        ("RQ3 Changed Final-Stage Non-Audit K=4", "CHANGED_FINAL_STAGE_NON_AUDIT_K4", {"CHANGED_FINAL_NON_AUDIT"}),
+        ("RQ3 All Manual Applicable K=4", "ALL_MANUAL_CODED_APPLICABLE_K4", {r["coding_scope"] for r in rq_rows}),
+    ]:
+        by_c = defaultdict(list)
+        for r in rq_rows:
+            if r["stage_applicable"] == "YES" and r["coding_scope"] in scopes:
+                by_c[r["run_anon_id"]].append((r["r1_label"], r["r2_label"]))
+        print(f"  [{lbl}]")
+        verify_cluster_boot(rq_tasks, by_c, ("P", "W", "O", "C"), rel_ref[scope])
 
     print("\n=== 6. BLINDING INTEGRITY & PROGRESSION GATE COUNTS ===")
     bl = read_csv(TABLES / "blinding_summary.csv")
@@ -175,11 +191,15 @@ def main() -> None:
     assert all(int(r["non_unknown_guesses"]) == 0 and int(r["any_asvs_id_cue_count"]) == 0 for r in bl)
     print(f"  [OK] Blinding: {tot_pairs}/108 run-coder pairs across {tot_pkgs}/314 package evaluations = 100% UNKNOWN, 0 ASVS cues.")
 
-    pg = Counter(r["status"] for r in read_csv(TABLES / "feasibility_summary.csv"))
+    gates = read_csv(TABLES / "feasibility_summary.csv")
+    by_protocol = Counter(r["status_protocol_v06"] for r in gates)
+    assert by_protocol == {"GO": 9, "REVISE": 3}
+    pg = Counter(r["status"] for r in gates)
     assert pg["GO"] == 9 and pg["GO_WITH_DIAGNOSTIC_NOTE"] == 1 and (pg["REVISE_TARGETED"] + pg["REVISE_RUBRIC_TEXT"]) == 2
-    print(f"  [OK] Progression gates: 9 GO, 1 GO_WITH_DIAGNOSTIC_NOTE, 2 REVISE (total 12).")
+    print("  [OK] Progression gates (protocol v0.6 section 12 thresholds): 9 GO, 3 REVISE (PG-06, PG-09, PG-10).")
+    print("  [OK] Recorded expert decision: 9 GO, 1 GO_WITH_DIAGNOSTIC_NOTE (PG-09), 2 REVISE.")
 
-    print("\n[ALL CHECKS PASSED] Every reported statistic independently verified.")
+    print("\n[ALL CHECKS PASSED] All assertions in this script hold against the released tables.")
 
 
 if __name__ == "__main__":

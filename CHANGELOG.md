@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.1.0-pilot-complete (manuscript v1.2, 2026-12-24)
+- **Supplementary artifacts:** added stage prompts, CR/RQ3 rater guides and sheets, the CAL-12 calibration note, the data dictionary, starter/runner/evaluator specifications, the v0.6 hash manifest, and the evaluator code. Source archive: `SDD_ASVS_Pilot_Supplementary_Artifacts_v1.1.0.zip` (SHA-256 `b5a5eec54f3fe44143e8ce65955a71ad33bce83b51ad166974e8dd27857b0ccd`). CRLF line endings were normalized to LF, so those files hash differently from the archive's own checksum list.
+- **Disclosures added to the manuscript:** experts P1 and P2 are co-authors; the S00 RQ3 calibration (alpha = 0.575) was disqualified before the pilot and replaced by a balanced recalibration; the CR guide was internally inconsistent on raw session IDs; five stage prompts were used, not four.
+- **Claims:** recalibrated the manuscript, README, and Figures 2, 3, and 5 to the evidence. The `Fixed-12E`/`Entry-4E` split is labeled post-hoc; all fractional `K1-K4` contrasts and all 12 power scenarios are reported.
+- **Corrected values:**
+  - Table 6 active-minute SDs: A 4.37 -> 3.94, B 2.52 -> 2.30, C1 5.20 -> 4.90, C2 3.66 -> 3.32 (the CSV was already correct).
+  - Figure 3: `SEC-SES-04` at `PLAN0` is 3 `W` / 3 `O`, not 2 `W` / 4 `O`.
+- **Reliability CIs:** `reliability_summary.csv` and `sap_v03_complete_results.json` now use the run-cluster bootstrap stratified by task required by SAP v0.3 section 7.2 (new field `bootstrap_method`). Point estimates are unchanged. Alpha 95% CIs, previous -> current: fresh first-stage [0.6565, 0.8628] -> [0.6810, 0.8638]; changed final-stage [0.6957, 0.9192] -> [0.7497, 0.9142]; all manual [0.6978, 0.8730] -> [0.7329, 0.8720]; CR [0.8051, 0.9116] -> [0.8053, 0.9065].
+- **Progression gates:** added `status_protocol_v06`, which applies the protocol v0.6 section 12 thresholds (9 GO, 3 REVISE). The original `status` and evidence text, including the earlier CI quoted for `PG-09`, are kept as the recorded expert decision.
+- **Verification:** `verify_replication_data.py` now asserts binary contrasts, active-minute means and SDs, and all reliability estimates and CIs against the released tables.
+- **Checksums:** added `.gitattributes` (LF for text) and regenerated the manifests, so checksums also match on Linux and macOS. The ASVS matrix keeps its original mixed line endings to match the hash in `analysis_input_manifest.json`.
+
 ## v1.0.1-pilot-rev1 (2026-12-24)
 - **Group A (Data & Manuscript Consistency):**
   - Corrected RQ3 unit calculation formula across manuscript, README, and Figure 3: `6 C1/C2 runs per task x (4+7+5 = 16 E anchors) x 8 snapshots = 96 run-anchor pairs x 8 = 768 logical units`.

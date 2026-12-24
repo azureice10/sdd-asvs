@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+# Kept byte-for-byte: its SHA-256 is recorded in data/analysis_input_manifest.json
+protocol/specs/asvs_applicability_matrix_v0.5.csv -text

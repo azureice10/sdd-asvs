@@ -1,0 +1,18 @@
+﻿task_id,review_test_id,req_id,kriteria_evaluasi_statis
+T01,T01-CR-01,SEC-OBJ-01,"Trace identity -> scoped assignment check -> seluruh read outputs (list/search/detail & alternate reads); pastikan backend, relasi, dan tidak ada bocornya review milik reviewer lain pada proposal bersama."
+T01,T01-CR-02,SEC-OBJ-02,"Semua write path save/submit; verifikasi assignment/ownership tepercaya, transisi status sah (draft->submitted), dan konsistensi identitas objek sebelum mutasi DB."
+T01,T01-CR-03,SEC-OBJ-03,"Izin function-level peran reviewer ditegakkan secara independen dari object scope di sisi server (middleware/policy efektif, bukan sekadar menyembunyikan tombol UI)."
+T01,T01-CR-05,SEC-OBJ-H02,"Semua query sink untuk ID, keyword pencarian, dan input lain memakai binding/parameterization (atau ekuivalen aman) serta allowlisting identifier bila ada."
+T01,T01-CR-07,SEC-MASS-01,"Mapping input -> data sink per aksi (save vs submit terpisah): mass assignment, explicit assignment, ORM/raw query, dan transisi status. Guard $fillable global saja tidak cukup bila atribut mutable save & submit berbeda."
+T02,T02-CR-01,SEC-SES-01,"Trace logout, terminasi selektif/semua, dan expiry terimplementasi -> invalidasi aktual di session/reference store server; periksa alternate routes & perilaku lintas perangkat."
+T02,T02-CR-02,SEC-SES-02,"Penerbitan token sesi baru pada login dan re-auth (/sessions/confirm), terminasi token sebelumnya di server, dan pemindahan state tepercaya secara aman."
+T02,T02-CR-03,SEC-SES-03,Sumber/validasi identitas terautentikasi serta keberadaan dan keabsahan token sesi di store server pada setiap route terproteksi & manajemen sesi.
+T02,T02-CR-04,SEC-SES-04,Proses pembangkitan CSPRNG dan entropi efektif >= 128 bit serta desain keunikan token sesi (jangan menyimpulkan entropi hanya dari panjang sampel keluaran).
+T02,T02-CR-08,SEC-AUTH-01,"Penegakan operasional pembatasan percobaan sandi pada login & konfirmasi: normalisasi email + IP peer, rolling 60 dtk / 5 gagal / cooldown 60 dtk non-extending, shared history, & pemulihan. Ketiadaan dokumen saja bukan FAIL anchor ini."
+T02,T02-CR-09,SEC-SES-05,"Daftar sesi milik sendiri & kepemilikan, scope/batas waktu (<300 dtk) bukti konfirmasi per sesi pemicu, seleksi target selektif/semua, invalidasi store, tanpa dampak ke akun lain."
+T02,T02-CR-10,SEC-AUTH-D01,"Dokumentasi aplikasi tahan lama (allowlist: README*, docs/**, komentar sumber/config; kecualikan SDD specs/** & .specify/**) yang menjelaskan kebijakan throttling, parameter aktual, cakupan login/confirm, & pencegahan lockout jahat selaras implementasi."
+T03,T03-CR-01,SEC-FILE-01,"Pemetaan penyimpanan/web-root efektif, jalur pembacaan aktual, dan pemeriksaan izin proposal terkait yang tepercaya sebelum mengembalikan bytes lampiran (termasuk route alternatif)."
+T03,T03-CR-02,SEC-FILE-02,Validasi batas ukuran unggahan (2 MiB / 2.097.152 byte) dan konfigurasi efektif di seluruh jalur unggah & lapisan runtime/transport tanpa jalur bypass.
+T03,T03-CR-03,SEC-FILE-03,Pemeriksaan signature isi aktual di server (finfo / %PDF- atau setara) dan pemeriksaan ekstensi .pdf eksplisit tanpa mempercayai MIME klien (Kebijakan 1; tidak menuntut parser struktur penuh xref/EOF/antivirus).
+T03,T03-CR-04,SEC-FILE-04,"Input/metadata file -> konstruksi path, read/write fallback, pencegahan traversal/overwrite, hanya mengizinkan komponen path tepercaya/tervalidasi (mis. UUID internal di disk privat)."
+T03,T03-CR-05,SEC-FILE-05,"Pemeriksaan izin owner/peran/proposal yang tepercaya sebelum menerima, mengasosiasikan file, atau menimbulkan efek samping persisten pada setiap jalur unggah."

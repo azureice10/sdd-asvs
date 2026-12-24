@@ -6,3 +6,5 @@ Thumbs.db
 .venv/
 venv/
 paper/figures_reproduced/
+# Journal submission files (cover letter, formatted manuscript) stay local
+submission/

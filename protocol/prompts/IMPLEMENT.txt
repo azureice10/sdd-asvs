@@ -1,0 +1,4 @@
+Execute the Spec Kit Implement workflow according to the approved task contract, project instructions, specification, technical plan, and task list.
+Implement the required functionality, update durable application documentation as appropriate, and run relevant development checks available in the workspace.
+Record the checks performed, their results, and any remaining assumptions.
+Do not seek human clarification, request external evaluation results, alter project-level instructions, or expand the task scope.

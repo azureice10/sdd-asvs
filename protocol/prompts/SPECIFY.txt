@@ -1,0 +1,4 @@
+Execute the Spec Kit Specify workflow for the approved task contract at {TASK_CONTRACT_PATH}.
+Produce the feature specification artifact (spec.md) within the defined task scope.
+Follow the approved task contract, then supplied technical constraints, then compatible project defaults; record routine assumptions.
+Do not seek human clarification, wait for interactive input, alter project-level instructions, or expand the task scope.

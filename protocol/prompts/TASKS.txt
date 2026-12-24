@@ -1,0 +1,4 @@
+Execute the Spec Kit Tasks workflow from the current feature specification and technical plan.
+Produce the ordered implementation task breakdown artifact (tasks.md) covering all in-scope work and development checks.
+Follow the approved task contract, then supplied technical constraints, then compatible project defaults; record routine assumptions.
+Do not seek human clarification, wait for interactive input, alter project-level instructions, or expand the task scope.

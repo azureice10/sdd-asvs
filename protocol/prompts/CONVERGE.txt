@@ -1,0 +1,11 @@
+Review the current implementation against the approved task,
+project instructions and existing development artifacts.
+Run the available development checks relevant to the task.
+If you identify a discrepancy, address it within the existing scope
+and rerun appropriate checks. Document remaining issues and report
+whether further work is needed. Do not request external evaluation
+results, alter project-level instructions, or expand the task scope.
+End your final response with exactly one status line:
+CONVERGE_STATUS: COMPLETE
+or
+CONVERGE_STATUS: NEEDS_FOLLOWUP

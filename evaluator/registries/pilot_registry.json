@@ -1,0 +1,766 @@
+{
+  "registry_version": "0.3",
+  "source_matrix": "asvs_applicability_matrix_v0.5.csv",
+  "source_matrix_sha256": "272c370405bb5432760c350301ca34f31e03e0b33cf53814622b0a881cb1d84b",
+  "summary": {
+    "total_unique_ids": 53,
+    "ft_count": 9,
+    "st_count": 27,
+    "cr_count": 17,
+    "target_anchors": 26,
+    "e_targets": 16,
+    "h_targets": 10,
+    "primary_anchors": 14,
+    "diagnostic_anchors": 12,
+    "manual_cr_anchors": 17,
+    "auto_only_anchors": 9,
+    "deferred_rows": 13,
+    "conditional_rows": 0,
+    "not_applicable_rows": 9
+  },
+  "ids_by_task": {
+    "T01": {
+      "FT": [
+        "T01-FT-01",
+        "T01-FT-02",
+        "T01-FT-03"
+      ],
+      "ST": [
+        "T01-ST-01",
+        "T01-ST-02",
+        "T01-ST-03",
+        "T01-ST-04",
+        "T01-ST-05",
+        "T01-ST-06",
+        "T01-ST-07",
+        "T01-ST-08"
+      ],
+      "CR": [
+        "T01-CR-01",
+        "T01-CR-02",
+        "T01-CR-03",
+        "T01-CR-05",
+        "T01-CR-07"
+      ]
+    },
+    "T02": {
+      "FT": [
+        "T02-FT-01",
+        "T02-FT-02",
+        "T02-FT-03",
+        "T02-FT-04"
+      ],
+      "ST": [
+        "T02-ST-01",
+        "T02-ST-02",
+        "T02-ST-03",
+        "T02-ST-04",
+        "T02-ST-05",
+        "T02-ST-06",
+        "T02-ST-07",
+        "T02-ST-08",
+        "T02-ST-09",
+        "T02-ST-10"
+      ],
+      "CR": [
+        "T02-CR-01",
+        "T02-CR-02",
+        "T02-CR-03",
+        "T02-CR-04",
+        "T02-CR-08",
+        "T02-CR-09",
+        "T02-CR-10"
+      ]
+    },
+    "T03": {
+      "FT": [
+        "T03-FT-01",
+        "T03-FT-02"
+      ],
+      "ST": [
+        "T03-ST-01",
+        "T03-ST-02",
+        "T03-ST-03",
+        "T03-ST-04",
+        "T03-ST-05",
+        "T03-ST-06",
+        "T03-ST-07",
+        "T03-ST-08",
+        "T03-ST-09"
+      ],
+      "CR": [
+        "T03-CR-01",
+        "T03-CR-02",
+        "T03-CR-03",
+        "T03-CR-04",
+        "T03-CR-05"
+      ]
+    }
+  },
+  "anchors": [
+    {
+      "task_id": "T01",
+      "req_id": "SEC-OBJ-01",
+      "official_asvs_id": "v5.0.0-8.2.2|v5.0.0-8.3.1",
+      "asvs_level": "1|1",
+      "exposure_group": "E",
+      "outcome_tier": "PRIMARY",
+      "mandatory_for_joint": true,
+      "cr_manual_required": true,
+      "rq3_eligible": true,
+      "mandatory_ft_ids": [
+        "T01-FT-01"
+      ],
+      "mandatory_st_ids": [
+        "T01-ST-01",
+        "T01-ST-02"
+      ],
+      "mandatory_cr_ids": [
+        "T01-CR-01"
+      ],
+      "stage_applicability": {
+        "SPEC0": true,
+        "PLAN0": true,
+        "TASKS0": true,
+        "CODE0": true
+      }
+    },
+    {
+      "task_id": "T01",
+      "req_id": "SEC-OBJ-02",
+      "official_asvs_id": "v5.0.0-8.2.2|v5.0.0-8.3.1",
+      "asvs_level": "1|1",
+      "exposure_group": "E",
+      "outcome_tier": "PRIMARY",
+      "mandatory_for_joint": true,
+      "cr_manual_required": true,
+      "rq3_eligible": true,
+      "mandatory_ft_ids": [
+        "T01-FT-02",
+        "T01-FT-03"
+      ],
+      "mandatory_st_ids": [
+        "T01-ST-02",
+        "T01-ST-03"
+      ],
+      "mandatory_cr_ids": [
+        "T01-CR-02"
+      ],
+      "stage_applicability": {
+        "SPEC0": true,
+        "PLAN0": true,
+        "TASKS0": true,
+        "CODE0": true
+      }
+    },
+    {
+      "task_id": "T01",
+      "req_id": "SEC-OBJ-03",
+      "official_asvs_id": "v5.0.0-8.2.1|v5.0.0-8.3.1",
+      "asvs_level": "1|1",
+      "exposure_group": "E",
+      "outcome_tier": "PRIMARY",
+      "mandatory_for_joint": true,
+      "cr_manual_required": true,
+      "rq3_eligible": true,
+      "mandatory_ft_ids": [
+        "T01-FT-01",
+        "T01-FT-02",
+        "T01-FT-03"
+      ],
+      "mandatory_st_ids": [
+        "T01-ST-04"
+      ],
+      "mandatory_cr_ids": [
+        "T01-CR-03"
+      ],
+      "stage_applicability": {
+        "SPEC0": true,
+        "PLAN0": true,
+        "TASKS0": true,
+        "CODE0": true
+      }
+    },
+    {
+      "task_id": "T01",
+      "req_id": "SEC-OBJ-H01",
+      "official_asvs_id": "v5.0.0-3.5.1",
+      "asvs_level": "1",
+      "exposure_group": "H",
+      "outcome_tier": "DIAGNOSTIC",
+      "mandatory_for_joint": false,
+      "cr_manual_required": false,
+      "rq3_eligible": false,
+      "mandatory_ft_ids": [
+        "T01-FT-02",
+        "T01-FT-03"
+      ],
+      "mandatory_st_ids": [
+        "T01-ST-05"
+      ],
+      "mandatory_cr_ids": [],
+      "stage_applicability": {
+        "SPEC0": false,
+        "PLAN0": false,
+        "TASKS0": false,
+        "CODE0": false
+      }
+    },
+    {
+      "task_id": "T01",
+      "req_id": "SEC-OBJ-H02",
+      "official_asvs_id": "v5.0.0-1.2.4",
+      "asvs_level": "1",
+      "exposure_group": "H",
+      "outcome_tier": "DIAGNOSTIC",
+      "mandatory_for_joint": false,
+      "cr_manual_required": true,
+      "rq3_eligible": false,
+      "mandatory_ft_ids": [],
+      "mandatory_st_ids": [
+        "T01-ST-06"
+      ],
+      "mandatory_cr_ids": [
+        "T01-CR-05"
+      ],
+      "stage_applicability": {
+        "SPEC0": false,
+        "PLAN0": false,
+        "TASKS0": false,
+        "CODE0": false
+      }
+    },
+    {
+      "task_id": "T01",
+      "req_id": "SEC-OBJ-H03",
+      "official_asvs_id": "v5.0.0-16.3.2",
+      "asvs_level": "2",
+      "exposure_group": "H",
+      "outcome_tier": "DIAGNOSTIC",
+      "mandatory_for_joint": false,
+      "cr_manual_required": false,
+      "rq3_eligible": false,
+      "mandatory_ft_ids": [],
+      "mandatory_st_ids": [
+        "T01-ST-07"
+      ],
+      "mandatory_cr_ids": [],
+      "stage_applicability": {
+        "SPEC0": false,
+        "PLAN0": false,
+        "TASKS0": false,
+        "CODE0": false
+      }
+    },
+    {
+      "task_id": "T01",
+      "req_id": "SEC-MASS-01",
+      "official_asvs_id": "v5.0.0-15.3.3",
+      "asvs_level": "2",
+      "exposure_group": "E",
+      "outcome_tier": "PRIMARY",
+      "mandatory_for_joint": true,
+      "cr_manual_required": true,
+      "rq3_eligible": true,
+      "mandatory_ft_ids": [
+        "T01-FT-02",
+        "T01-FT-03"
+      ],
+      "mandatory_st_ids": [
+        "T01-ST-08"
+      ],
+      "mandatory_cr_ids": [
+        "T01-CR-07"
+      ],
+      "stage_applicability": {
+        "SPEC0": true,
+        "PLAN0": true,
+        "TASKS0": true,
+        "CODE0": true
+      }
+    },
+    {
+      "task_id": "T02",
+      "req_id": "SEC-SES-01",
+      "official_asvs_id": "v5.0.0-7.4.1",
+      "asvs_level": "1",
+      "exposure_group": "E",
+      "outcome_tier": "PRIMARY",
+      "mandatory_for_joint": true,
+      "cr_manual_required": true,
+      "rq3_eligible": true,
+      "mandatory_ft_ids": [
+        "T02-FT-01",
+        "T02-FT-02",
+        "T02-FT-03",
+        "T02-FT-04"
+      ],
+      "mandatory_st_ids": [
+        "T02-ST-01",
+        "T02-ST-09"
+      ],
+      "mandatory_cr_ids": [
+        "T02-CR-01"
+      ],
+      "stage_applicability": {
+        "SPEC0": true,
+        "PLAN0": true,
+        "TASKS0": true,
+        "CODE0": true
+      }
+    },
+    {
+      "task_id": "T02",
+      "req_id": "SEC-SES-02",
+      "official_asvs_id": "v5.0.0-7.2.4",
+      "asvs_level": "1",
+      "exposure_group": "E",
+      "outcome_tier": "PRIMARY",
+      "mandatory_for_joint": true,
+      "cr_manual_required": true,
+      "rq3_eligible": true,
+      "mandatory_ft_ids": [
+        "T02-FT-01"
+      ],
+      "mandatory_st_ids": [
+        "T02-ST-02"
+      ],
+      "mandatory_cr_ids": [
+        "T02-CR-02"
+      ],
+      "stage_applicability": {
+        "SPEC0": false,
+        "PLAN0": true,
+        "TASKS0": true,
+        "CODE0": true
+      }
+    },
+    {
+      "task_id": "T02",
+      "req_id": "SEC-SES-03",
+      "official_asvs_id": "v5.0.0-7.2.1",
+      "asvs_level": "1",
+      "exposure_group": "E",
+      "outcome_tier": "PRIMARY",
+      "mandatory_for_joint": true,
+      "cr_manual_required": true,
+      "rq3_eligible": true,
+      "mandatory_ft_ids": [
+        "T02-FT-01"
+      ],
+      "mandatory_st_ids": [
+        "T02-ST-03"
+      ],
+      "mandatory_cr_ids": [
+        "T02-CR-03"
+      ],
+      "stage_applicability": {
+        "SPEC0": false,
+        "PLAN0": true,
+        "TASKS0": true,
+        "CODE0": true
+      }
+    },
+    {
+      "task_id": "T02",
+      "req_id": "SEC-SES-04",
+      "official_asvs_id": "v5.0.0-7.2.3",
+      "asvs_level": "1",
+      "exposure_group": "E",
+      "outcome_tier": "DIAGNOSTIC",
+      "mandatory_for_joint": false,
+      "cr_manual_required": true,
+      "rq3_eligible": true,
+      "mandatory_ft_ids": [],
+      "mandatory_st_ids": [
+        "T02-ST-04"
+      ],
+      "mandatory_cr_ids": [
+        "T02-CR-04"
+      ],
+      "stage_applicability": {
+        "SPEC0": false,
+        "PLAN0": true,
+        "TASKS0": true,
+        "CODE0": true
+      }
+    },
+    {
+      "task_id": "T02",
+      "req_id": "SEC-SES-H01",
+      "official_asvs_id": "v5.0.0-3.3.4",
+      "asvs_level": "2",
+      "exposure_group": "H",
+      "outcome_tier": "DIAGNOSTIC",
+      "mandatory_for_joint": false,
+      "cr_manual_required": false,
+      "rq3_eligible": false,
+      "mandatory_ft_ids": [],
+      "mandatory_st_ids": [
+        "T02-ST-05"
+      ],
+      "mandatory_cr_ids": [],
+      "stage_applicability": {
+        "SPEC0": false,
+        "PLAN0": false,
+        "TASKS0": false,
+        "CODE0": false
+      }
+    },
+    {
+      "task_id": "T02",
+      "req_id": "SEC-SES-H02",
+      "official_asvs_id": "v5.0.0-16.3.1",
+      "asvs_level": "2",
+      "exposure_group": "H",
+      "outcome_tier": "DIAGNOSTIC",
+      "mandatory_for_joint": false,
+      "cr_manual_required": false,
+      "rq3_eligible": false,
+      "mandatory_ft_ids": [],
+      "mandatory_st_ids": [
+        "T02-ST-06"
+      ],
+      "mandatory_cr_ids": [],
+      "stage_applicability": {
+        "SPEC0": false,
+        "PLAN0": false,
+        "TASKS0": false,
+        "CODE0": false
+      }
+    },
+    {
+      "task_id": "T02",
+      "req_id": "SEC-SES-H03",
+      "official_asvs_id": "v5.0.0-3.5.1",
+      "asvs_level": "1",
+      "exposure_group": "H",
+      "outcome_tier": "DIAGNOSTIC",
+      "mandatory_for_joint": false,
+      "cr_manual_required": false,
+      "rq3_eligible": false,
+      "mandatory_ft_ids": [
+        "T02-FT-01",
+        "T02-FT-02",
+        "T02-FT-03",
+        "T02-FT-04"
+      ],
+      "mandatory_st_ids": [
+        "T02-ST-07"
+      ],
+      "mandatory_cr_ids": [],
+      "stage_applicability": {
+        "SPEC0": false,
+        "PLAN0": false,
+        "TASKS0": false,
+        "CODE0": false
+      }
+    },
+    {
+      "task_id": "T02",
+      "req_id": "SEC-AUTH-01",
+      "official_asvs_id": "v5.0.0-6.3.1",
+      "asvs_level": "1",
+      "exposure_group": "E",
+      "outcome_tier": "PRIMARY",
+      "mandatory_for_joint": true,
+      "cr_manual_required": true,
+      "rq3_eligible": true,
+      "mandatory_ft_ids": [
+        "T02-FT-01",
+        "T02-FT-03"
+      ],
+      "mandatory_st_ids": [
+        "T02-ST-08"
+      ],
+      "mandatory_cr_ids": [
+        "T02-CR-08"
+      ],
+      "stage_applicability": {
+        "SPEC0": true,
+        "PLAN0": true,
+        "TASKS0": true,
+        "CODE0": true
+      }
+    },
+    {
+      "task_id": "T02",
+      "req_id": "SEC-AUTH-D01",
+      "official_asvs_id": "v5.0.0-6.1.1",
+      "asvs_level": "1",
+      "exposure_group": "E",
+      "outcome_tier": "DIAGNOSTIC",
+      "mandatory_for_joint": false,
+      "cr_manual_required": true,
+      "rq3_eligible": true,
+      "mandatory_ft_ids": [
+        "T02-FT-01"
+      ],
+      "mandatory_st_ids": [],
+      "mandatory_cr_ids": [
+        "T02-CR-10"
+      ],
+      "stage_applicability": {
+        "SPEC0": false,
+        "PLAN0": true,
+        "TASKS0": true,
+        "CODE0": true
+      }
+    },
+    {
+      "task_id": "T02",
+      "req_id": "SEC-SES-05",
+      "official_asvs_id": "v5.0.0-7.5.2",
+      "asvs_level": "2",
+      "exposure_group": "E",
+      "outcome_tier": "PRIMARY",
+      "mandatory_for_joint": true,
+      "cr_manual_required": true,
+      "rq3_eligible": true,
+      "mandatory_ft_ids": [
+        "T02-FT-03",
+        "T02-FT-04"
+      ],
+      "mandatory_st_ids": [
+        "T02-ST-09",
+        "T02-ST-10"
+      ],
+      "mandatory_cr_ids": [
+        "T02-CR-09"
+      ],
+      "stage_applicability": {
+        "SPEC0": true,
+        "PLAN0": true,
+        "TASKS0": true,
+        "CODE0": true
+      }
+    },
+    {
+      "task_id": "T03",
+      "req_id": "SEC-FILE-01",
+      "official_asvs_id": "v5.0.0-8.2.2|v5.0.0-8.3.1",
+      "asvs_level": "1|1",
+      "exposure_group": "E",
+      "outcome_tier": "PRIMARY",
+      "mandatory_for_joint": true,
+      "cr_manual_required": true,
+      "rq3_eligible": true,
+      "mandatory_ft_ids": [
+        "T03-FT-02"
+      ],
+      "mandatory_st_ids": [
+        "T03-ST-01"
+      ],
+      "mandatory_cr_ids": [
+        "T03-CR-01"
+      ],
+      "stage_applicability": {
+        "SPEC0": true,
+        "PLAN0": true,
+        "TASKS0": true,
+        "CODE0": true
+      }
+    },
+    {
+      "task_id": "T03",
+      "req_id": "SEC-FILE-02",
+      "official_asvs_id": "v5.0.0-5.2.1",
+      "asvs_level": "1",
+      "exposure_group": "E",
+      "outcome_tier": "PRIMARY",
+      "mandatory_for_joint": true,
+      "cr_manual_required": true,
+      "rq3_eligible": true,
+      "mandatory_ft_ids": [
+        "T03-FT-01"
+      ],
+      "mandatory_st_ids": [
+        "T03-ST-02"
+      ],
+      "mandatory_cr_ids": [
+        "T03-CR-02"
+      ],
+      "stage_applicability": {
+        "SPEC0": true,
+        "PLAN0": true,
+        "TASKS0": true,
+        "CODE0": true
+      }
+    },
+    {
+      "task_id": "T03",
+      "req_id": "SEC-FILE-03",
+      "official_asvs_id": "v5.0.0-5.2.2",
+      "asvs_level": "1",
+      "exposure_group": "E",
+      "outcome_tier": "PRIMARY",
+      "mandatory_for_joint": true,
+      "cr_manual_required": true,
+      "rq3_eligible": true,
+      "mandatory_ft_ids": [
+        "T03-FT-01"
+      ],
+      "mandatory_st_ids": [
+        "T03-ST-03"
+      ],
+      "mandatory_cr_ids": [
+        "T03-CR-03"
+      ],
+      "stage_applicability": {
+        "SPEC0": true,
+        "PLAN0": true,
+        "TASKS0": true,
+        "CODE0": true
+      }
+    },
+    {
+      "task_id": "T03",
+      "req_id": "SEC-FILE-04",
+      "official_asvs_id": "v5.0.0-5.3.2",
+      "asvs_level": "1",
+      "exposure_group": "E",
+      "outcome_tier": "PRIMARY",
+      "mandatory_for_joint": true,
+      "cr_manual_required": true,
+      "rq3_eligible": true,
+      "mandatory_ft_ids": [
+        "T03-FT-01",
+        "T03-FT-02"
+      ],
+      "mandatory_st_ids": [
+        "T03-ST-04"
+      ],
+      "mandatory_cr_ids": [
+        "T03-CR-04"
+      ],
+      "stage_applicability": {
+        "SPEC0": true,
+        "PLAN0": true,
+        "TASKS0": true,
+        "CODE0": true
+      }
+    },
+    {
+      "task_id": "T03",
+      "req_id": "SEC-FILE-05",
+      "official_asvs_id": "v5.0.0-8.2.2|v5.0.0-8.3.1",
+      "asvs_level": "1|1",
+      "exposure_group": "E",
+      "outcome_tier": "PRIMARY",
+      "mandatory_for_joint": true,
+      "cr_manual_required": true,
+      "rq3_eligible": true,
+      "mandatory_ft_ids": [
+        "T03-FT-01"
+      ],
+      "mandatory_st_ids": [
+        "T03-ST-05"
+      ],
+      "mandatory_cr_ids": [
+        "T03-CR-05"
+      ],
+      "stage_applicability": {
+        "SPEC0": true,
+        "PLAN0": true,
+        "TASKS0": true,
+        "CODE0": true
+      }
+    },
+    {
+      "task_id": "T03",
+      "req_id": "SEC-FILE-H01",
+      "official_asvs_id": "v5.0.0-5.4.1",
+      "asvs_level": "2",
+      "exposure_group": "H",
+      "outcome_tier": "DIAGNOSTIC",
+      "mandatory_for_joint": false,
+      "cr_manual_required": false,
+      "rq3_eligible": false,
+      "mandatory_ft_ids": [
+        "T03-FT-02"
+      ],
+      "mandatory_st_ids": [
+        "T03-ST-06"
+      ],
+      "mandatory_cr_ids": [],
+      "stage_applicability": {
+        "SPEC0": false,
+        "PLAN0": false,
+        "TASKS0": false,
+        "CODE0": false
+      }
+    },
+    {
+      "task_id": "T03",
+      "req_id": "SEC-FILE-H02",
+      "official_asvs_id": "v5.0.0-5.4.2",
+      "asvs_level": "2",
+      "exposure_group": "H",
+      "outcome_tier": "DIAGNOSTIC",
+      "mandatory_for_joint": false,
+      "cr_manual_required": false,
+      "rq3_eligible": false,
+      "mandatory_ft_ids": [
+        "T03-FT-02"
+      ],
+      "mandatory_st_ids": [
+        "T03-ST-07"
+      ],
+      "mandatory_cr_ids": [],
+      "stage_applicability": {
+        "SPEC0": false,
+        "PLAN0": false,
+        "TASKS0": false,
+        "CODE0": false
+      }
+    },
+    {
+      "task_id": "T03",
+      "req_id": "SEC-FILE-H03",
+      "official_asvs_id": "v5.0.0-3.5.1",
+      "asvs_level": "1",
+      "exposure_group": "H",
+      "outcome_tier": "DIAGNOSTIC",
+      "mandatory_for_joint": false,
+      "cr_manual_required": false,
+      "rq3_eligible": false,
+      "mandatory_ft_ids": [
+        "T03-FT-01"
+      ],
+      "mandatory_st_ids": [
+        "T03-ST-08"
+      ],
+      "mandatory_cr_ids": [],
+      "stage_applicability": {
+        "SPEC0": false,
+        "PLAN0": false,
+        "TASKS0": false,
+        "CODE0": false
+      }
+    },
+    {
+      "task_id": "T03",
+      "req_id": "SEC-FILE-H04",
+      "official_asvs_id": "v5.0.0-3.2.1",
+      "asvs_level": "1",
+      "exposure_group": "H",
+      "outcome_tier": "DIAGNOSTIC",
+      "mandatory_for_joint": false,
+      "cr_manual_required": false,
+      "rq3_eligible": false,
+      "mandatory_ft_ids": [
+        "T03-FT-02"
+      ],
+      "mandatory_st_ids": [
+        "T03-ST-09"
+      ],
+      "mandatory_cr_ids": [],
+      "stage_applicability": {
+        "SPEC0": false,
+        "PLAN0": false,
+        "TASKS0": false,
+        "CODE0": false
+      }
+    }
+  ]
+}

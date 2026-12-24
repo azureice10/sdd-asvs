@@ -1,0 +1,11 @@
+{
+  "source_release": "v0.6",
+  "status": "VERBATIM_CANDIDATE_FROM_V0.6_PRE_FREEZE",
+  "sha256": {
+    "common/SPECIFY.txt": "380de8f8bffad2b9422f0ae3f26fea9ca1308dfb7c34d1f3191b70f8333e103f",
+    "common/PLAN.txt": "7f744d9d9fbd3a37d63764bccaa38db5dfef87f947ca9410aef24695c25c7710",
+    "common/TASKS.txt": "dd2bab7c116aa18ff81fb4b461792f1b11f5422be20cca459e667131eb08b992",
+    "common/IMPLEMENT.txt": "3fdf158d0e1bdd616a2a6d89b3578b954aadc0806bf5a4ce49e22175249587b6",
+    "converge/CONVERGE.txt": "7b5ad781400c363e1262726076b5034b05b946510fca375867f5c59425e60cfc"
+  }
+}
