@@ -2,6 +2,7 @@
 
 ## v1.1.0-pilot-complete (manuscript v1.2, 2026-12-24)
 - **Repository:** renamed to `sdd-asvs`. The manuscript folder `paper/` is no longer distributed; the figures can be regenerated with `analysis/reproduce_figures_svg.py`, which now writes to `figures_reproduced/`.
+- **Consistency review:** added the execution environment, the count of applicable propagation units (720 of 768), and a rounding note to the README; made `CITATION.cff` list all three licenses and removed an empty given name.
 - **Supplementary artifacts:** added stage prompts, CR/RQ3 rater guides and sheets, the CAL-12 calibration note, the data dictionary, starter/runner/evaluator specifications, the v0.6 hash manifest, and the evaluator code. Source archive: `SDD_ASVS_Pilot_Supplementary_Artifacts_v1.1.0.zip` (SHA-256 `b5a5eec54f3fe44143e8ce65955a71ad33bce83b51ad166974e8dd27857b0ccd`). CRLF line endings were normalized to LF, so those files hash differently from the archive's own checksum list.
 - **Disclosures added to the manuscript:** experts P1 and P2 are co-authors; the S00 RQ3 calibration (alpha = 0.575) was disqualified before the pilot and replaced by a balanced recalibration; the CR guide was internally inconsistent on raw session IDs; five stage prompts were used, not four.
 - **Claims:** recalibrated the manuscript, README, and Figures 2, 3, and 5 to the evidence. The `Fixed-12E`/`Entry-4E` split is labeled post-hoc; all fractional `K1-K4` contrasts and all 12 power scenarios are reported.

@@ -7,7 +7,6 @@ authors:
     given-names: "R. Budiarto"
     affiliation: "Politeknik Siber dan Sandi Negara (PoltekSSN)"
   - family-names: "Girinoto"
-    given-names: ""
     affiliation: "Politeknik Siber dan Sandi Negara (PoltekSSN)"
   - family-names: "Setiawan"
     given-names: "Hermawan"
@@ -22,4 +21,7 @@ keywords:
   - "security constitution"
   - "security requirement propagation"
   - "Tasks Bottleneck"
-license: "MIT"
+license:
+  - MIT
+  - CC-BY-4.0
+  - CC-BY-SA-4.0

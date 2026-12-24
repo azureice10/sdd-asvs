@@ -1,7 +1,7 @@
 {
   "release_version": "v1.1.0-pilot-complete",
   "cohort_id": "PILOT-36-2026-V1",
-  "generated_at_utc": "2026-12-24T08:09:01Z",
+  "generated_at_utc": "2026-12-24T08:19:33Z",
   "file_count": 80,
   "artifacts": [
     {
@@ -16,13 +16,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 4987,
-      "sha256": "15d83d2f67c968e52c6b5eb30917cee0bf71c25eb8b40b62a25a33ed1c065d17"
+      "bytes": 5214,
+      "sha256": "78575dd17fb6e843d4338e00f71e88e8c424f83521db69f4fbd1767a4c7e12e5"
     },
     {
       "path": "CITATION.cff",
-      "bytes": 934,
-      "sha256": "a57c27f16189dc45a8de068c3340870b1d387971dcbe6509c7ced9b17c7259ea"
+      "bytes": 947,
+      "sha256": "a1fe6eae020287f5b5c8a3f8a4c04f82dd0c20e90676a7b63ed402d489b24a8a"
     },
     {
       "path": "LICENSE",
@@ -31,8 +31,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 11394,
-      "sha256": "43539215de9e18bb09d85c24589df455b0935153dafde069aeec52198e9bf786"
+      "bytes": 11904,
+      "sha256": "5941bb06571b70c35b9be9a487519bce5938aa11db145131a425577bb2e04b83"
     },
     {
       "path": "VERSION",
