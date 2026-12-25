@@ -28,7 +28,7 @@ SOFTWARE.
 
 2. Documentation, Prompts, Guides & Original Protocol Docs — CC BY 4.0
 ----------------------------------------------------------------------
-Files `README.md`, `CHANGELOG.md`, `protocol/benchmarks/**`,
+Files `README.md`, `CHANGELOG.md`, `docs/**`, `protocol/benchmarks/**`,
 `protocol/prompts/**`, `protocol/review_guides/**`, and original methodology
 documents under `protocol/specs/` (excluding OWASP ASVS verbatim texts) are
 licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):

@@ -12,8 +12,8 @@ authors:
     given-names: "Hermawan"
     affiliation: "Politeknik Siber dan Sandi Negara (PoltekSSN)"
 repository-code: "https://github.com/azureice10/sdd-asvs"
-date-released: "2026-12-24"
-version: "v1.1.0-pilot-complete"
+date-released: "2026-12-25"
+version: "v1.1.1-pilot-complete"
 keywords:
   - "Spec-Driven Development"
   - "AI coding agents"

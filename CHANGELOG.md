@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.1.1-pilot-complete (manuscript revision, 2026-12-25)
+No file in `data/` that holds study results was changed.
+- **Corrected rounding:** alpha for first propagation snapshots is reported as 0.773 (unrounded 0.773485), not 0.774. The manuscript also corrects the code-review AC1 (0.967) and the upper limit of its alpha interval (0.906).
+- **Disclosures:** joint success over all 16 explicit anchors, the leave-one-task-out result, rater-level results for the tasks bottleneck, and the fields that were not recorded (repair episodes, review time, cost).
+- **Progression criteria:** stated that `PG-06` is a judgment of the authors and that `PG-12` rests on partial evidence.
+- **Figures:** added `analysis/reproduce_manuscript_figures.py`, which regenerates manuscript Figures 1-5 in English. `reproduce_figures_svg.py` is kept as a set of additional figures with its own numbering.
+- **Verification:** added `analysis/verify_manuscript_tables.py` for the numbers printed in Tables 2-6 and the text, and `analysis/build_release_manifest.py` for the checksums.
+- **Documentation:** added `docs/ENGLISH_SUMMARY.md` and `data/README.md`; corrected the number of CSV tables (14) and of protocol dimensions (13, condensed to 12).
+- **Expert names:** the CAL-12 note now identifies P1 and P2 by initials (G. and H.S.).
+
 ## v1.1.0-pilot-complete (manuscript v1.2, 2026-12-24)
 - **Repository:** renamed to `sdd-asvs`. The manuscript folder `paper/` is no longer distributed; the figures can be regenerated with `analysis/reproduce_figures_svg.py`, which now writes to `figures_reproduced/`.
 - **Consistency review:** added the execution environment, the count of applicable propagation units (720 of 768), and a rounding note to the README; made `CITATION.cff` list all three licenses and removed an empty given name.

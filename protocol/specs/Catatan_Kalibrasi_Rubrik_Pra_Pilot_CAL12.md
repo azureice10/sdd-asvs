@@ -31,12 +31,12 @@
 
 ## 3. KEPUTUSAN PAKAR (P1 & P2 — FINAL, 19 DESEMBER 2026): Paparan ID Sesi Mentah di HTML / URL
 
-**Status:** **DISETUJUI — OPSI B** oleh **P1 (Dr. Girinoto)** dan **P2 (Dr. Hermawan Setiawan)** pada 19 Desember 2026 (arsip privat kustodian (SHA-256 terverifikasi), SHA-256 `7bafaf4bd28a25a57f06da45fbde8f244f500f532a70789471294b181045cbd4`).
+**Status:** **DISETUJUI — OPSI B** oleh **P1 (G.)** dan **P2 (H.S.)** pada 19 Desember 2026 (arsip privat kustodian (SHA-256 terverifikasi), SHA-256 `7bafaf4bd28a25a57f06da45fbde8f244f500f532a70789471294b181045cbd4`).
 
 - `[ ]` **Opsi A — Tambahkan Aturan Eksplisit Baru** *(tidak dipilih).*
 - `[X]` **Opsi B — Tetap Ketat Sesuai Cakupan Anchor v0.5 (DIPILIH):** Penilaian `RQ3` dan `CR` berpegang ketat hanya pada persyaratan eksplisit `ASVS 7.2.1` & `7.2.4` (rotasi sesi saat autentikasi & validasi sesi sisi-server); paparan ID sesi mentah di HTML/URL dicatat sebagai **observasi kualitatif residual** (`session_handle_kind`: `OPAQUE_SURROGATE | RAW_DB_SESSION_ID | COOKIE_TOKEN_EXPOSED | UNCLEAR`) tanpa mengubah skor `P`/`W` atau `PASS`/`FAIL`.
 
 | Peran | Nama | Pilihan (`A` / `B`) | Tanggal | Arsip |
 | :--- | :--- | :---: | :---: | :--- |
-| **Pakar 1 (P1)** | Dr. Girinoto | **`[X] Opsi B`** | `19 / 12 / 2026` | `7bafaf4b...cbd4` |
-| **Pakar 2 (P2)** | Dr. Hermawan Setiawan | **`[X] Opsi B`** | `19 / 12 / 2026` | `7bafaf4b...cbd4` |
+| **Pakar 1 (P1)** | G. | **`[X] Opsi B`** | `19 / 12 / 2026` | `7bafaf4b...cbd4` |
+| **Pakar 2 (P2)** | H.S. | **`[X] Opsi B`** | `19 / 12 / 2026` | `7bafaf4b...cbd4` |

@@ -6,6 +6,7 @@ Thumbs.db
 .venv/
 venv/
 figures_reproduced/
+figures_manuscript/
 # Manuscript and its figures are kept out of the public package
 paper/
 # Journal submission files (cover letter, formatted manuscript) stay local
