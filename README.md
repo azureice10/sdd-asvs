@@ -1,12 +1,12 @@
 # From Constitution to Code: Evaluating Security Requirement Propagation and Compliance in AI-Assisted Spec-Driven Development
 
-[![Release](https://img.shields.io/badge/Release-v1.1.1--pilot--complete-0f172a.svg)](VERSION)
+[![Release](https://img.shields.io/badge/Release-v1.1.2--pilot--complete-0f172a.svg)](VERSION)
 [![Cohort](https://img.shields.io/badge/Pilot_Cohort-PILOT--36--2026--V1-0284c7.svg)](data/sap_v03_complete_results.json)
 [![Standard](https://img.shields.io/badge/Standard-OWASP_ASVS_v5.0.0-0f766e.svg)](protocol/specs/asvs_applicability_matrix_v0.5.csv)
 [![Blinding](https://img.shields.io/badge/Blinding-108%2F108_Run--Coders_UNKNOWN_(0_Cues)-10b981.svg)](data/tables/blinding_summary.csv)
 [![License](https://img.shields.io/badge/License-MIT_%7C_CC_BY_4.0_%7C_CC_BY--SA_4.0-64748b.svg)](LICENSE)
 
-> **Official Replication Package (`v1.1.1-pilot-complete`)**  
+> **Official Replication Package (`v1.1.2-pilot-complete`)**  
 > **Indonesian Title:** *Dari Constitution ke Kode: Evaluasi Propagasi dan Pemenuhan Persyaratan Keamanan dalam Pengembangan Perangkat Lunak Berbasis Spesifikasi dengan Bantuan AI*  
 > **Repository:** <https://github.com/azureice10/sdd-asvs>  
 > **Authors:** R. Budiarto Hadiprakoso, Girinoto, Hermawan Setiawan — *Politeknik Siber dan Sandi Negara (PoltekSSN), Indonesia*
@@ -46,7 +46,7 @@ Agent `codex-0.179.0` with model `gpt-5.6-terra`; GitHub Spec Kit commit `ef49c0
 ```text
 sdd-asvs/
 ├── README.md                              # Overview, headline table, and reproducibility guide
-├── VERSION                                # Release version identifier (v1.1.1-pilot-complete)
+├── VERSION                                # Release version identifier (v1.1.2-pilot-complete)
 ├── CHANGELOG.md                           # Revision history
 ├── LICENSE                                # Explicit per-artifact licensing (MIT / CC BY 4.0 / CC BY-SA 4.0)
 ├── CITATION.cff                           # GitHub citation metadata

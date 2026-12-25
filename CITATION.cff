@@ -13,7 +13,7 @@ authors:
     affiliation: "Politeknik Siber dan Sandi Negara (PoltekSSN)"
 repository-code: "https://github.com/azureice10/sdd-asvs"
 date-released: "2026-12-25"
-version: "v1.1.1-pilot-complete"
+version: "v1.1.2-pilot-complete"
 keywords:
   - "Spec-Driven Development"
   - "AI coding agents"

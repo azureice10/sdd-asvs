@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.1.2-pilot-complete (2026-12-25)
+- **Archiving:** added `.zenodo.json` with a single license field so that Zenodo can archive the release. The licenses of the individual files are unchanged. No study content was changed.
+
 ## v1.1.1-pilot-complete (manuscript revision, 2026-12-25)
 No file in `data/` that holds study results was changed.
 - **Corrected rounding:** alpha for first propagation snapshots is reported as 0.773 (unrounded 0.773485), not 0.774. The manuscript also corrects the code-review AC1 (0.967) and the upper limit of its alpha interval (0.906).

@@ -1,0 +1,29 @@
+{
+  "title": "From Constitution to Code: Evaluating Security Requirement Propagation and Compliance in AI-Assisted Spec-Driven Development (replication package)",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "version": "v1.1.2-pilot-complete",
+  "description": "<p>Replication package for the pilot cohort PILOT-36-2026-V1: 36 runs, 9 blocks, and 4 constitution conditions. It contains the study protocol, analysis plan, codebook, rater guides, locked analysis tables, anonymized ratings, and the analysis, simulation, figure, and evaluator code.</p><p>Licenses differ by file: MIT for code in analysis/ and evaluator/, CC BY 4.0 for documentation and data, and CC BY-SA 4.0 for the constitutions and the ASVS applicability matrix, which reproduce text from OWASP ASVS 5.0.0. See LICENSE.</p>",
+  "creators": [
+    {
+      "name": "Hadiprakoso, R. Budiarto",
+      "affiliation": "Politeknik Siber dan Sandi Negara (PoltekSSN)"
+    },
+    {
+      "name": "Girinoto",
+      "affiliation": "Politeknik Siber dan Sandi Negara (PoltekSSN)"
+    },
+    {
+      "name": "Setiawan, Hermawan",
+      "affiliation": "Politeknik Siber dan Sandi Negara (PoltekSSN)"
+    }
+  ],
+  "keywords": [
+    "spec-driven development",
+    "AI coding agents",
+    "OWASP ASVS",
+    "security requirements traceability",
+    "replication package"
+  ],
+  "license": "cc-by-4.0"
+}

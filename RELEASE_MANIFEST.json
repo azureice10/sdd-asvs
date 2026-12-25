@@ -1,8 +1,8 @@
 {
-  "release_version": "v1.1.1-pilot-complete",
+  "release_version": "v1.1.2-pilot-complete",
   "cohort_id": "PILOT-36-2026-V1",
-  "generated_at_utc": "2026-12-25T09:19:43Z",
-  "file_count": 85,
+  "generated_at_utc": "2026-12-25T09:27:44Z",
+  "file_count": 86,
   "artifacts": [
     {
       "path": ".gitattributes",
@@ -15,14 +15,19 @@
       "sha256": "4ebdbee74a84b95888f7f544651be6466c34387b1ddd753a01ff28fb53763b96"
     },
     {
+      "path": ".zenodo.json",
+      "bytes": 1365,
+      "sha256": "bd6b41b94effacb88b2c9de0eb7f8bd57dd041b5f5867f729cea5e078972aeb6"
+    },
+    {
       "path": "CHANGELOG.md",
-      "bytes": 6532,
-      "sha256": "93fc3c18ec1c2f6a3874054ebd55ce9f61755e9dfb29030bcddd1b230cb6dd71"
+      "bytes": 6759,
+      "sha256": "a4884cdc198742095c3d7537fc81a19d43d02bef9c4a5268a1dd78cfbac1df93"
     },
     {
       "path": "CITATION.cff",
       "bytes": 947,
-      "sha256": "3c9002cce38d96dfebddf9e6fd1232d8fb29ab36adbcc6a0898de890cb9f31f1"
+      "sha256": "22bbe8a869e0c66e88496a5dd544d38db32349191bea7b554165195dc4ef6d82"
     },
     {
       "path": "LICENSE",
@@ -32,12 +37,12 @@
     {
       "path": "README.md",
       "bytes": 13761,
-      "sha256": "13efb3dcd53b26ef898346434d88bd12a0ffbef42b9ca7a88325d5e6fae4ec8d"
+      "sha256": "ef493acffb4e7a1d653563127223e25dccf31adb535e225d024054e88d153f68"
     },
     {
       "path": "VERSION",
       "bytes": 22,
-      "sha256": "19eb8e6ddc781481b9570e27d14046f3aef2949a8f069384f35bc0fc7c010bb6"
+      "sha256": "e8c00e866d70a5c8d22fe48fdb56378bde0471e774f36bc2f357da194c50fef2"
     },
     {
       "path": "analysis/build_release_manifest.py",
